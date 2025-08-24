@@ -131,6 +131,11 @@ struct AnyEncodable: Encodable {
             return
         }
 
+        // 如何是字符串，直接返回
+        if let value = value as? String{
+            return
+        }
+        
         // Primitives and Encodable custom class
         if let encodable = value as? Encodable {
             try encodable.encode(to: encoder)
@@ -142,12 +147,14 @@ struct AnyEncodable: Encodable {
             try AnyEncodableArray(array).encode(to: encoder)
             return
         }
-
+      
         // Dictionary
         if let dictionary = value as? [String: Any] {
             try AnyEncodableDictionary(dictionary).encode(to: encoder)
             return
         }
+        
+        
 
         // Unsupported type
         throw EncodingError.invalidValue(value, EncodingError.Context(codingPath: encoder.codingPath, debugDescription: "Unsupported type"))

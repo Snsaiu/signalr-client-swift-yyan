@@ -205,9 +205,14 @@ struct JsonHubProtocol: HubProtocol {
                 throw SignalRError.invalidData("Failed to serialize to JSON data.")
             }
 
+            do{
             let decoder = JSONDecoder()
             let decodedObject = try decoder.decode(decodableType, from: jsonData)
             return decodedObject
+            }
+            catch (let error){
+                print(error)
+            }
         }
 
         // primay elements
